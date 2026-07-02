@@ -1,0 +1,995 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>전호성 — 시스템 / 인프라 엔지니어</title>
+  <link rel="icon" href="/jhs_fav.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/jhs_fav.png" />
+  <meta name="google-adsense-account" content="ca-pub-3384957476216916">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f3ef;
+      --surface: #ffffff;
+      --surface2: #eceae4;
+      --border: #dddbd4;
+      --accent: #0f7b5e;
+      --accent2: #2563a8;
+      --text: #1a1a1a;
+      --muted: #6b6b6b;
+      --mono: 'IBM Plex Mono', monospace;
+      --sans: 'IBM Plex Sans KR', sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(244,243,239,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 56px;
+    }
+
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--accent); }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 80px 2rem 4rem;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4rem;
+      align-items: center;
+      width: 100%;
+    }
+
+    .hero-tag {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .hero-tag::before {
+      content: '';
+      display: inline-block;
+      width: 20px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-family: var(--mono);
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 600;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .hero-sub {
+      font-family: var(--mono);
+      font-size: clamp(0.9rem, 2vw, 1.2rem);
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      min-height: 1.8rem;
+    }
+
+    .typing-cursor::after {
+      content: '|';
+      color: var(--accent);
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .hero-desc {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 500px;
+      margin-bottom: 2rem;
+      line-height: 1.9;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .profile-img {
+      width: 260px;
+      height: 260px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 3px solid var(--border);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    }
+
+    .hero-media {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .hero-video {
+      width: 260px;
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+      display: block;
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1.3rem;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+    }
+
+    .btn-primary:hover { background: #0a6449; }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
+    }
+
+    .btn-outline:hover { background: rgba(15,123,94,0.07); }
+
+    /* SECTIONS */
+    section {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    section.visible { opacity: 1; transform: translateY(0); }
+    #hero { opacity: 1; transform: none; }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    .section-label::before {
+      content: '';
+      display: inline-block;
+      width: 14px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h2 {
+      font-family: var(--mono);
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 2.5rem;
+      color: var(--text);
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0;
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .about-text {
+      font-size: 0.93rem;
+      color: var(--muted);
+      line-height: 1.9;
+    }
+
+    .about-text strong { color: var(--text); }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      padding: 0.28rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      color: var(--muted);
+      background: var(--surface);
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .tag:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* EXPERIENCE */
+    .exp-list { display: flex; flex-direction: column; }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 2rem;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .exp-item:last-child { border-bottom: none; }
+
+    .exp-meta {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .exp-period { color: var(--accent); margin-bottom: 0.2rem; font-weight: 600; }
+
+    .exp-company {
+      font-family: var(--mono);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+
+    .exp-role {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--accent2);
+      margin-bottom: 0.9rem;
+    }
+
+    .exp-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .exp-bullets li {
+      font-size: 0.87rem;
+      color: var(--muted);
+      padding-left: 1rem;
+      position: relative;
+    }
+
+    .exp-bullets li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.73rem;
+      top: 0.06rem;
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.4rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .skill-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 2px 12px rgba(15,123,94,0.08);
+    }
+
+    .skill-card-title {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      margin-bottom: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* PROJECTS */
+    .proj-list { display: flex; flex-direction: column; gap: 1.2rem; }
+
+    .proj-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.8rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+
+    .proj-card:hover {
+      border-color: var(--accent2);
+      box-shadow: 0 2px 16px rgba(37,99,168,0.08);
+    }
+
+    .proj-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.7rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .proj-title {
+      font-family: var(--mono);
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .proj-link {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--accent2);
+      text-decoration: none;
+    }
+
+    .proj-link:hover { text-decoration: underline; }
+
+    .proj-desc {
+      font-size: 0.87rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      line-height: 1.8;
+    }
+
+    .proj-img-hint {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      margin-top: 0.8rem;
+    }
+
+    /* AWARD */
+    .award-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.8rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .award-img {
+      width: 180px;
+      height: 130px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .award-title {
+      font-family: var(--mono);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .award-sub {
+      font-size: 0.87rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    /* CONTACT */
+    .contact-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.8rem;
+    }
+
+    .contact-desc {
+      font-size: 0.93rem;
+      color: var(--muted);
+      max-width: 480px;
+      line-height: 1.9;
+    }
+
+    .contact-btns { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      color: var(--muted);
+      background: var(--surface2);
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.72);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 10px;
+      max-width: 90vw;
+      max-height: 88vh;
+      overflow: auto;
+      padding: 1.5rem;
+      position: relative;
+    }
+
+    .modal-box img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      background: #fff;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 0.8rem;
+      right: 0.8rem;
+      background: var(--text);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+    }
+
+    .modal-caption {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.8rem;
+      text-align: center;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 640px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-video { width: 100%; }
+      .profile-img { width: 160px; height: 160px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+      .nav-links { display: none; }
+      .award-card { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">jhs@portfolio:~$</a>
+  <ul class="nav-links">
+    <li><a href="#about">소개</a></li>
+    <li><a href="#experience">경력</a></li>
+    <li><a href="#skills">기술</a></li>
+    <li><a href="#projects">프로젝트</a></li>
+    <li><a href="#award">수상</a></li>
+    <li><a href="#contact">연락하기</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">시스템 / 인프라 엔지니어</div>
+      <h1>전호성</h1>
+      <div class="hero-sub"><span id="typing" class="typing-cursor"></span></div>
+      <p class="hero-desc">
+        인프라 설계부터 보안관제, 자동화 개발까지<br>
+        IT 전반을 직접 손으로 해온 엔지니어입니다.
+      </p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-primary">커피챗 신청하기</a>
+        <a href="https://www.linkedin.com/in/deanjun/" target="_blank" class="btn btn-outline">LinkedIn →</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <video class="hero-video" autoplay loop muted playsinline>
+        <source src="/whoisme.mp4" type="video/mp4">
+      </video>
+      <img src="/dean.jpg" alt="전호성 프로필" class="profile-img" />
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">소개</div>
+  <h2>소개</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>마음AI에서 온프레미스 GPU 서버와 IDC 인프라를 운영하며 시작해, 딥인스펙션에서 <strong>10G 네트워크 설계</strong>와 모니터링 체계를 구축했습니다.</p>
+      <br>
+      <p>SK쉴더스 KISA 파견에서 <strong>국가 단위 보안관제</strong>와 Python 자동화 스크립트 8종을 개발했고, 현재는 DNT에서 <strong>NVIDIA GB300 NVL72</strong> 서버 인프라 설계를 지원하고 있습니다.</p>
+      <br>
+      <p>특정 기술 하나에 국한되지 않고 인프라·보안·자동화를 넘나드는 것이 강점입니다.</p>
+    </div>
+    <div>
+      <div class="section-label" style="margin-bottom:1rem;">핵심 키워드</div>
+      <div class="skill-tags">
+        <span class="tag">고성능 서버 인프라</span>
+        <span class="tag">Bare Metal Provisioning</span>
+        <span class="tag">InfiniBand</span>
+        <span class="tag">보안관제</span>
+        <span class="tag">Python 자동화</span>
+        <span class="tag">Linux</span>
+        <span class="tag">Docker</span>
+        <span class="tag">CI/CD</span>
+        <span class="tag">Grafana</span>
+        <span class="tag">FastAPI</span>
+        <span class="tag">AWS</span>
+        <span class="tag">Naver Cloud</span>
+        <span class="tag">CTF</span>
+        <span class="tag">NCP-AIN</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">경력</div>
+  <h2>경력</h2>
+  <div class="exp-list">
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">2026.03 — 현재</div>
+        <div>외국계 스타트업</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-company">DNT</div>
+        <div class="exp-role">HPC/AI 인프라 엔지니어</div>
+        <ul class="exp-bullets">
+          <li>MaaS 3.7.0 기반 베어메탈 서버 프로비저닝 환경 설계 및 구축</li>
+          <li>오픈소스 인프라 툴체인(MaaS, Ubuntu, Netplan) 표준화 및 운영 매뉴얼 수립</li>
+          <li>Python 기반 다중 LLM API(Claude·GPT·Gemini) 연동 자동화 시스템 구축</li>
+          <li>NVIDIA GB300 NVL72 네트워크 아키텍처 분석 및 기술 자료 작성</li>
+          <li>MaaS 3.7.0 구축 매뉴얼 한·영·중 3개 언어 작성으로 베어메탈 프로비저닝 표준 절차 확립</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">2025.03 — 2026.03</div>
+        <div>1년 1개월</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-company">SK쉴더스 (KISA 파견)</div>
+        <div class="exp-role">보안관제 엔지니어</div>
+        <ul class="exp-bullets">
+          <li>악성 URL·멀웨어 의심 사이트 분석 및 차단 요청</li>
+          <li>침해사고 징후 식별 및 보고 체계에 따른 조치</li>
+          <li>일간·주간·월간 관제 리포트 작성 (국가기관 정기 제출)</li>
+          <li>Python 기반 보안관제 업무 자동화 스크립트 8종 개발 (URL/IP 분류, 스크린샷 수집, Excel 보고 자동화)</li>
+          <li>건당 10~20초 소요 작업을 100건 기준 1분 이내로 단축 (처리속도 약 30~60배 향상), 현재 KISA 실사용 중</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">2024.05 — 2024.09</div>
+        <div>5개월</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-company">㈜디엔에이소프트</div>
+        <div class="exp-role">시스템 엔지니어</div>
+        <ul class="exp-bullets">
+          <li>150대 규모 서버 인프라 및 L4 스위치 운영·구성 관리</li>
+          <li>IDC/사내 망 및 AWS 인스턴스 기반 서비스 운영 및 최적화</li>
+          <li>웹 서비스 로드밸런싱(L4), 보안 그룹/ACL, SSL 인증서 관리</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">2023.09 — 2024.05</div>
+        <div>9개월</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-company">딥인스펙션</div>
+        <div class="exp-role">시스템 엔지니어</div>
+        <ul class="exp-bullets">
+          <li>기존 1G RJ45 분산 구조를 10G 백본 스위치 기반으로 재설계·구축 (대역폭 10배 개선)</li>
+          <li>라우터·방화벽 정책 재설계 및 OpenVPN 서버 구축</li>
+          <li>Grafana 기반 리눅스 서버 리소스 모니터링 환경 구축 및 Slack 알림 연동</li>
+          <li>Shell Script 기반 웹 서비스 자동 배포 체계 구축</li>
+          <li>수자원연구원 합동사무소 네트워크 프로젝트 단독 설계·납품 (IPsec/NAC)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">2021.10 — 2023.03</div>
+        <div>1년 6개월</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-company">㈜마음에이아이</div>
+        <div class="exp-role">시스템 엔지니어</div>
+        <ul class="exp-bullets">
+          <li>GPU 서버 60대 포함 80대 규모 서버 인프라 단독 운영, 네트워크 장애 대응</li>
+          <li>Axgate 방화벽 / Hillstone NAC / OpenVPN 기반 보안 체계 구축 (Bridge+NAT 혼합 구조)</li>
+          <li>수동 SSH 배포 환경을 Jenkins + Bitbucket CI/CD로 통합, 배포 사고 리스크 제거</li>
+          <li>서버 자산 통합관리 웹페이지(Spring+MySQL+Nginx) 설계·개발·운영</li>
+          <li>IDC 통합 이전: 서버 80대 단계별 마이그레이션 플랜 수립 및 최소 순단 달성</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">기술 스택</div>
+  <h2>기술 스택</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-card-title">// Infra / OS</div>
+      <div class="skill-tags">
+        <span class="tag">Linux (Ubuntu/CentOS)</span>
+        <span class="tag">Docker</span>
+        <span class="tag">VMware</span>
+        <span class="tag">MaaS</span>
+        <span class="tag">systemd</span>
+        <span class="tag">nginx</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">// Network / Security</div>
+      <div class="skill-tags">
+        <span class="tag">L2/L4</span>
+        <span class="tag">VLAN</span>
+        <span class="tag">10G</span>
+        <span class="tag">InfiniBand XDR</span>
+        <span class="tag">Axgate 방화벽</span>
+        <span class="tag">OpenVPN</span>
+        <span class="tag">IPsec</span>
+        <span class="tag">NAC</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">// 고성능 서버 인프라</div>
+      <div class="skill-tags">
+        <span class="tag">NVIDIA GPU 서버</span>
+        <span class="tag">Bare Metal Provisioning</span>
+        <span class="tag">InfiniBand</span>
+        <span class="tag">Fat-Tree Topology</span>
+        <span class="tag">CUDA</span>
+        <span class="tag">Grafana</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">// Backend / Automation</div>
+      <div class="skill-tags">
+        <span class="tag">Python</span>
+        <span class="tag">FastAPI</span>
+        <span class="tag">SQLAlchemy</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">Shell Script</span>
+        <span class="tag">Telegram Bot</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">// Cloud / DevOps</div>
+      <div class="skill-tags">
+        <span class="tag">AWS</span>
+        <span class="tag">Naver Cloud</span>
+        <span class="tag">Jenkins</span>
+        <span class="tag">Git</span>
+        <span class="tag">CI/CD</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">// Cert / Award</div>
+      <div class="skill-tags">
+        <span class="tag">NCP-AIN (NVIDIA)</span>
+        <span class="tag">경기도지사배 단체전 1위</span>
+        <span class="tag">TOEIC Speaking IM1</span>
+        <span class="tag">CTF (CCE/ACDC/CyKor)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">주요 프로젝트</div>
+  <h2>주요 프로젝트</h2>
+  <div class="proj-list">
+
+    <div class="proj-card" onclick="openModal('/jeontrader_flow.png', 'JEONtrader v2 - 시스템 플로우차트')">
+      <div class="proj-header">
+        <div class="proj-title">JEONtrader v2</div>
+        <a href="https://jeontrader.kro.kr" target="_blank" class="proj-link" onclick="event.stopPropagation()">jeontrader.kro.kr →</a>
+      </div>
+      <p class="proj-desc">단일 사용자 자동매매 봇을 30인 규모 멀티 테넌트 SaaS 구조로 전면 재설계·구현. TradingView Webhook → KIS API 실시간 주문 파이프라인 구축. 서버 프로비저닝부터 도메인·SSL, 애플리케이션 개발, DB 설계까지 전 구간 단독 수행.</p>
+      <div class="skill-tags">
+        <span class="tag">FastAPI</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">Naver Cloud</span>
+        <span class="tag">Telegram Bot</span>
+        <span class="tag">KIS API</span>
+        <span class="tag">nginx</span>
+      </div>
+      <div class="proj-img-hint">↗ 클릭하면 시스템 플로우차트를 볼 수 있습니다</div>
+    </div>
+
+    <div class="proj-card" onclick="openModal2()">
+      <div class="proj-header">
+        <div class="proj-title">수자원연구원 합동사무소 네트워크 구축</div>
+      </div>
+      <p class="proj-desc">PC 10대, GPU 서버 3대, IPsec/NAC 포함 네트워크 단독 설계·납품. 수자원연구원 정보통신실 및 타사와 협업하여 망 분리 및 AP 운영.</p>
+      <div class="skill-tags">
+        <span class="tag">IPsec</span>
+        <span class="tag">NAC</span>
+        <span class="tag">네트워크 설계</span>
+        <span class="tag">망 분리</span>
+        <span class="tag">10G</span>
+      </div>
+      <div class="proj-img-hint">↗ 클릭하면 가구 배치도 및 네트워크 구성도를 볼 수 있습니다</div>
+    </div>
+
+    <div class="proj-card" onclick="openModal('/junhoseong_architecture.png', 'junhoseong.com - AWS 인프라 아키텍처')">
+      <div class="proj-header">
+        <div class="proj-title">junhoseong.com 인프라 구축</div>
+        <a href="https://junhoseong.com" target="_blank" class="proj-link" onclick="event.stopPropagation()">junhoseong.com →</a>
+      </div>
+      <p class="proj-desc">S3 정적 호스팅 + CloudFront + ACM + Cloudflare DNS 조합으로 서버 없이 HTTPS 포트폴리오 사이트 구축. 인증서 자동 갱신, CDN 캐싱, 커스텀 도메인 연결 전 구간 직접 구성.</p>
+      <div class="skill-tags">
+        <span class="tag">AWS S3</span>
+        <span class="tag">CloudFront</span>
+        <span class="tag">ACM</span>
+        <span class="tag">Cloudflare DNS</span>
+        <span class="tag">HTML/CSS/JS</span>
+      </div>
+      <div class="proj-img-hint">↗ 클릭하면 아키텍처 다이어그램을 볼 수 있습니다</div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-header">
+        <div class="proj-title">KISA 보안관제 자동화 스크립트</div>
+      </div>
+      <p class="proj-desc">악성 URL·IP 대량 분석 자동화 스크립트 8종 개발 및 운영. 처리 시간을 건당 10~20초에서 100건 1분 이내로 단축. 현재 KISA 실사용 중.</p>
+      <div class="skill-tags">
+        <span class="tag">Python</span>
+        <span class="tag">Shell Script</span>
+        <span class="tag">보안관제</span>
+        <span class="tag">자동화</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- AWARD -->
+<section id="award">
+  <div class="section-label">수상</div>
+  <h2>수상</h2>
+  <div style="display:flex;flex-direction:column;gap:1.2rem;">
+  <div class="award-card" onclick="openModal('/won.jpg', '2026 경기도지사배 전국사격대회 - 아메리칸트랩 단체전 1위')" style="cursor:pointer;">
+    <img src="/won.jpg" alt="2026 경기도지사배 수상" class="award-img" />
+    <div>
+      <div class="award-title">2026 경기도지사배 전국사격대회</div>
+      <p class="award-sub">아메리칸트랩 단체전 <strong>1위</strong><br>경기도사격연맹 주최 전국 규모 대회<br><br>사격 선수로서 팀워크와 극도의 집중력을 요구하는 환경에서 최고 성적을 달성했습니다.</p>
+      <div class="proj-img-hint" style="margin-top:0.8rem;">↗ 클릭하면 수상 사진을 볼 수 있습니다</div>
+    </div>
+  </div>
+  <div class="award-card">
+    <img src="/ncp_ain.webp" alt="NVIDIA NCP-AIN 배지" class="award-img" style="object-fit:contain;background:#fff;" />
+    <div>
+      <div class="award-title">NVIDIA Certified Professional - AI Networking</div>
+      <p class="award-sub">NCP-AIN 취득 (2026.05.12)<br>유효기간: 2028.05.12<br><br>NVIDIA AI 네트워킹 인프라 설계 및 운영에 대한 공인 자격증입니다.</p>
+    </div>
+  </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">연락하기</div>
+  <h2>연락하기</h2>
+  <div class="contact-inner">
+    <p class="contact-desc">커피챗, 채용 문의, 협업 제안 등 편하게 연락 주세요.<br>구글폼으로 간단히 남겨주시면 빠르게 회신드리겠습니다.</p>
+    <div class="contact-btns">
+      <a href="https://forms.gle/EfApE9jRYJrP2Yd1A" target="_blank" class="btn btn-primary">커피챗 / 문의 신청</a>
+      <a href="https://www.linkedin.com/in/deanjun/" target="_blank" class="btn btn-outline">LinkedIn</a>
+      <a href="mailto:hoho105@naver.com" class="btn btn-outline">Email</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 전호성 — junhoseong.com</span>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script>
+  // Typing animation
+  const titles = ['Security Operations Engineer','System / Infra Engineer','Automation Specialist','Bare Metal Provisioning'];
+  let ti = 0, ci = 0, deleting = false;
+  const el = document.getElementById('typing');
+  function type() {
+    const cur = titles[ti];
+    if (!deleting) {
+      el.textContent = cur.slice(0, ++ci);
+      if (ci === cur.length) { deleting = true; setTimeout(type, 1800); return; }
+    } else {
+      el.textContent = cur.slice(0, --ci);
+      if (ci === 0) { deleting = false; ti = (ti + 1) % titles.length; }
+    }
+    setTimeout(type, deleting ? 40 : 80);
+  }
+  type();
+
+  // Scroll fade-in
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('section:not(#hero)').forEach(s => obs.observe(s));
+
+  // Nav active
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    document.querySelectorAll('section').forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.id;
+    });
+    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+  });
+
+  // Modal
+  function openModal(src, caption) {
+    document.getElementById('modal-content').innerHTML = `
+      <img src="${src}" alt="${caption}" style="display:block;max-width:100%;height:auto;border-radius:6px;background:#fff;" />
+      <div style="font-family:var(--mono);font-size:0.78rem;color:var(--muted);margin-top:0.8rem;text-align:center;">${caption}</div>
+    `;
+    document.getElementById('modal').classList.add('open');
+  }
+  function openModal2() {
+    document.getElementById('modal-content').innerHTML = `
+      <img src="/network_floor.jpg" alt="가구 배치도" style="display:block;max-width:100%;height:auto;border-radius:6px;background:#fff;" />
+      <div style="font-family:var(--mono);font-size:0.78rem;color:var(--muted);margin-top:0.6rem;margin-bottom:1.6rem;text-align:center;">수자원연구원 합동사무소 - 가구 배치도</div>
+      <img src="/network_diagram.jpg" alt="네트워크 구성도" style="display:block;max-width:100%;height:auto;border-radius:6px;background:#fff;" />
+      <div style="font-family:var(--mono);font-size:0.78rem;color:var(--muted);margin-top:0.6rem;text-align:center;">수자원연구원 합동사무소 - 네트워크 구성도</div>
+    `;
+    document.getElementById('modal').classList.add('open');
+  }
+  function closeModal() {
+    document.getElementById('modal').classList.remove('open');
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+
+</body>
+</html>
